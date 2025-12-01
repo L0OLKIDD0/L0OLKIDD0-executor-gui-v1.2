@@ -1,0 +1,362 @@
+-- GUI Executor "L0OLKIDD0" v1.2
+-----------------------------------------------------
+--notifikasi
+-----------------------------------------------------
+game:GetService("StarterGui"):SetCore("SendNotification", { 
+	Title = "Made by L0OLKIDD0";
+	Text = "SUB AND ENJOY!";
+	Icon = "rbxthumb://type=Asset&id=91918175264782&w=150&h=150"})
+Duration = 15;
+
+OpenAndClose.Name = "Open And Close"
+OpenAndClose.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+OpenAndClose.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Close.Name = "Close"
+Close.Parent = OpenAndClose
+Close.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Close.BorderColor3 = Color3.fromRGB(0, 0, 0)
+Close.BorderSizePixel = 0
+Close.Position = UDim2.new(0, 0, 0.0885695145, 0)
+Close.Size = UDim2.new(0, 71, 0, 50)
+Close.Font = Enum.Font.SourceSans
+Close.Text = "X"
+Close.TextColor3 = Color3.fromRGB(0, 0, 0)
+Close.TextScaled = true
+Close.TextSize = 14.000
+Close.TextWrapped = true
+
+open.Name = "open"
+open.Parent = OpenAndClose
+open.BackgroundColor3 = Color3.fromRGB(7, 255, 3)
+open.BorderColor3 = Color3.fromRGB(0, 0, 0)
+open.BorderSizePixel = 0
+open.Position = UDim2.new(0.0570372716, 0, 0.0885695145, 0)
+open.Size = UDim2.new(0, 174, 0, 50)
+open.Font = Enum.Font.SourceSans
+open.Text = "Open"
+open.TextColor3 = Color3.fromRGB(0, 0, 0)
+open.TextScaled = true
+open.TextSize = 14.000
+open.TextWrapped = true
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-----------------------------------------------------
+-- 🔔 Fungsi Notifikasi
+-----------------------------------------------------
+local function showNotification(msg)
+	pcall(function()
+		game.StarterGui:SetCore("SendNotification", {
+			Title = "L0OLKIDD0 Executor gui",
+			Text = msg,
+			Duration = 2
+		})
+	end)
+end
+
+-----------------------------------------------------
+-- 🚷 Noclip Toggle
+-----------------------------------------------------
+local noclipEnabled = false
+local noclipConnection
+local function toggleNoclip()
+	noclipEnabled = not noclipEnabled
+	if noclipEnabled then
+		noclipConnection = RunService.Stepped:Connect(function()
+			if player.Character then
+				for _, part in pairs(player.Character:GetDescendants()) do
+					if part:IsA("BasePart") then
+						part.CanCollide = false
+					end
+				end
+			end
+		end)
+	else
+		if noclipConnection then
+			noclipConnection:Disconnect()
+		end
+	end
+end
+
+-----------------------------------------------------
+-- 🟥 GUI Utama
+-----------------------------------------------------
+local mainGui = Instance.new("ScreenGui")
+mainGui.Name = "L0OLKIDD0GUI"
+mainGui.ResetOnSpawn = false
+mainGui.Enabled = true
+mainGui.Parent = playerGui
+
+-- Frame utama
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 600, 0, 320)
+mainFrame.Position = UDim2.new(0.5, -300, 0.5, -160)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BackgroundTransparency = 0.3
+mainFrame.BorderSizePixel = 2
+mainFrame.BorderColor3 = Color3.fromRGB(255, 0, 0)
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = mainGui
+
+-- Judul
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 30)
+title.BackgroundTransparency = 1
+title.Text = "L0OLKIDD0"
+title.TextColor3 = Color3.fromRGB(255, 0, 0)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.Parent = mainFrame
+
+-- FPS label
+local fpsLabel = Instance.new("TextLabel")
+fpsLabel.Size = UDim2.new(0, 60, 0, 20)
+fpsLabel.Position = UDim2.new(1, -70, 0, 5)
+fpsLabel.BackgroundTransparency = 1
+fpsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+fpsLabel.Font = Enum.Font.Code
+fpsLabel.TextSize = 14
+fpsLabel.Text = "FPS: 0"
+fpsLabel.Parent = mainFrame
+
+-----------------------------------------------------
+-- 🧠 Foto Profil (rich - R6 Style)
+-----------------------------------------------------
+local profileImage = Instance.new("ImageLabel")
+profileImage.Size = UDim2.new(0, 80, 0, 80)
+profileImage.Position = UDim2.new(1, -90, 0, -25)
+profileImage.BackgroundTransparency = 1
+
+-- 🔹 Gunakan gambar karakter R6 rich (@LO0LKIDD0)
+profileImage.Image = "https://tr.rbxcdn.com/4b4a3d5e53aab7e47232e6b14c6783b5/420/420/Image/Png"
+
+profileImage.Parent = mainFrame
+
+-- Efek bulat + border merah
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(1, 0)
+corner.Parent = profileImage
+
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(255, 0, 0)
+stroke.Parent = profileImage
+
+-- Nama akun di bawah profil
+local nameLabel = Instance.new("TextLabel")
+nameLabel.Size = UDim2.new(0, 100, 0, 20)
+nameLabel.Position = UDim2.new(1, -100, 0, 60)
+nameLabel.BackgroundTransparency = 1
+nameLabel.Text = "@LO0LKIDD0"
+nameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+nameLabel.Font = Enum.Font.GothamBold
+nameLabel.TextSize = 12
+nameLabel.TextXAlignment = Enum.TextXAlignment.Center
+nameLabel.Parent = mainFrame
+
+-----------------------------------------------------
+-- 🧾 Script Box
+-----------------------------------------------------
+local scriptBox = Instance.new("TextBox")
+scriptBox.Size = UDim2.new(1, -20, 0, 180)
+scriptBox.Position = UDim2.new(0, 10, 0, 40)
+scriptBox.MultiLine = true
+scriptBox.ClearTextOnFocus = false
+scriptBox.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+scriptBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+scriptBox.Text = ""
+scriptBox.Font = Enum.Font.Code
+scriptBox.TextSize = 14
+scriptBox.TextXAlignment = Enum.TextXAlignment.Left
+scriptBox.TextYAlignment = Enum.TextYAlignment.Top
+scriptBox.TextWrapped = true
+scriptBox.Parent = mainFrame
+
+-- Highlight overlay
+local highlight = Instance.new("TextLabel")
+highlight.Size = scriptBox.Size
+highlight.Position = scriptBox.Position
+highlight.BackgroundTransparency = 1
+highlight.TextXAlignment = Enum.TextXAlignment.Left
+highlight.TextYAlignment = Enum.TextYAlignment.Top
+highlight.TextWrapped = true
+highlight.Font = Enum.Font.Code
+highlight.TextSize = scriptBox.TextSize
+highlight.Text = ""
+highlight.RichText = true
+highlight.ZIndex = scriptBox.ZIndex - 1
+highlight.Parent = mainFrame
+
+-- Resize font otomatis
+scriptBox:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	local newSize = math.clamp(math.floor(scriptBox.AbsoluteSize.Y / 12), 10, 20)
+	scriptBox.TextSize = newSize
+	highlight.TextSize = newSize
+end)
+
+-- Syntax Highlight
+local function updateHighlight()
+	local text = scriptBox.Text
+	local words = text:split(" ")
+	local colored = ""
+	for _, w in ipairs(words) do
+		if string.find(w, "http") then
+			colored ..= "<font color='rgb(0,150,255)'>"..w.."</font> "
+		elseif string.find(w, "local") or string.find(w, "function") or string.find(w, "end") then
+			colored ..= "<font color='rgb(255,60,60)'>"..w.."</font> "
+		else
+			colored ..= "<font color='rgb(0,255,0)'>"..w.."</font> "
+		end
+	end
+	highlight.Text = colored
+end
+scriptBox:GetPropertyChangedSignal("Text"):Connect(updateHighlight)
+
+-----------------------------------------------------
+-- 🔘 Style Tombol
+-----------------------------------------------------
+local function styleButton(button, text, posX, posY)
+	button.Size = UDim2.new(0, 100, 0, 30)
+	button.Position = UDim2.new(0, posX, 0, posY)
+	button.Text = text
+	button.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	button.BorderColor3 = Color3.fromRGB(255, 0, 0)
+	button.BorderSizePixel = 2
+	button.TextColor3 = Color3.fromRGB(255, 255, 255)
+	button.Font = Enum.Font.GothamBold
+	button.TextSize = 14
+	button.Parent = mainFrame
+end
+
+-----------------------------------------------------
+-- 🧩 Tombol Eksekusi Script
+-----------------------------------------------------
+-- Execute
+local execButton = Instance.new("TextButton")
+styleButton(execButton, "Execute", 10, 230)
+execButton.MouseButton1Click:Connect(function()
+	local code = scriptBox.Text
+	if code and code ~= "" then
+		local func, err = loadstring(code)
+		if func then
+			func()
+			showNotification("Script dijalankan!")
+		else
+			showNotification("ERROR: "..err)
+		end
+	end
+end)
+
+-- Clear
+local clearButton = Instance.new("TextButton")
+styleButton(clearButton, "Clear", 120, 230)
+clearButton.MouseButton1Click:Connect(function()
+	scriptBox.Text = ""
+	updateHighlight()
+	showNotification("Kolom script dibersihkan!")
+end)
+
+-- Reset
+local resetButton = Instance.new("TextButton")
+styleButton(resetButton, "Reset", 230, 230)
+resetButton.MouseButton1Click:Connect(function()
+	player.Character:BreakJoints()
+	showNotification("Respawn paksa berhasil!")
+end)
+
+-- Noclip (Inject)
+local injectButton = Instance.new("TextButton")
+styleButton(injectButton, "Noclip", 340, 230)
+injectButton.MouseButton1Click:Connect(function()
+	toggleNoclip()
+	showNotification(noclipEnabled and "Noclip ON" or "Noclip OFF")
+end)
+
+-----------------------------------------------------
+-- 🔍 ESP Toggle
+-----------------------------------------------------
+local injectESPButton = Instance.new("TextButton")
+styleButton(injectESPButton, "ESP", 450, 230)
+local ESP_Active = false
+local ESP_Connections = {}
+
+local function CreateESP(plr)
+	local highlightESP = Instance.new("Highlight")
+	highlightESP.Parent = plr.Character
+	highlightESP.FillColor = Color3.fromRGB(255, 0, 0)
+	highlightESP.OutlineColor = Color3.fromRGB(255, 255, 255)
+	highlightESP.FillTransparency = 0.5
+	highlightESP.Adornee = plr.Character
+	highlightESP.Name = "PlayerESP"
+end
+
+local function EnableESP()
+	for _, plr in pairs(game.Players:GetPlayers()) do
+		if plr ~= player and plr.Character then
+			CreateESP(plr)
+		end
+	end
+	table.insert(ESP_Connections, game.Players.PlayerAdded:Connect(function(plr)
+		plr.CharacterAdded:Connect(function()
+			CreateESP(plr)
+		end)
+	end))
+end
+
+local function DisableESP()
+	for _, plr in pairs(game.Players:GetPlayers()) do
+		if plr.Character and plr.Character:FindFirstChild("PlayerESP") then
+			plr.Character.PlayerESP:Destroy()
+		end
+	end
+	for _, conn in ipairs(ESP_Connections) do conn:Disconnect() end
+	ESP_Connections = {}
+end
+
+injectESPButton.MouseButton1Click:Connect(function()
+	ESP_Active = not ESP_Active
+	if ESP_Active then
+		EnableESP()
+		injectESPButton.Text = "Stop ESP"
+		showNotification("ESP aktif!")
+	else
+		DisableESP()
+		injectESPButton.Text = "ESP"
+		showNotification("ESP dimatikan!")
+	end
+end)
+
+-----------------------------------------------------
+-- ⚙️ Tombol Tambahan
+-----------------------------------------------------
+local polariaButton = Instance.new("TextButton")
+styleButton(polariaButton, "Polaria", 10, 270)
+polariaButton.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastefy.app/JmaD2ivk/raw"))()
+	showNotification("Polaria Loaded")
+end)
+
+local coolGuiButton = Instance.new("TextButton")
+styleButton(coolGuiButton, "Cool GUI", 120, 270)
+coolGuiButton.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/thuker-evader/Roblox/refs/heads/main/c00lkid%20gui"))()
+	showNotification("Cool GUI Loaded")
+end)
+
+-----------------------------------------------------
+-- ⏱️ FPS Counter
+-----------------------------------------------------
+local lastTime, frames = tick(), 0
+RunService.RenderStepped:Connect(function()
+	frames += 1
+	if tick() - lastTime >= 1 then
+		fpsLabel.Text = "FPS: "..frames
+		frames = 0
+		lastTime = tick()
+	end
+end)
